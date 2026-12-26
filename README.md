@@ -6,6 +6,10 @@
 
 回答模型固定为 `Qwen/Qwen2.5-7B-Instruct`，批判模型为 `meta-llama/Llama-3.1-8B-Instruct`。
 
+## 批判模型技术报告
+
+[RAGCritic 技术报告与独立实现](critic-grpo/README.md) 分析 GRPO 训练如何影响纠错、误改与主动停止，并给出两组多跳问答配对实验的结果。
+
 ## AutoDL 实际训练入口
 
 单卡48GB及以上环境使用 [autodl/](autodl/README.md)，包含本地双模型加载、全局补检索、最多两轮批判修正、真实LoRA轨迹GRPO训练、检查点选择、三组对照和提交CSV导出。默认使用以下服务器路径：

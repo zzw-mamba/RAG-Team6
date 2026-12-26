@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ragcritic"
+version = "0.1.0"
+description = "Multi-hop RAG with a GRPO-trained Llama critic and a frozen Qwen reader"
+requires-python = ">=3.10"
+dependencies = ["ijson>=3.3,<4"]
+
+[project.optional-dependencies]
+model = [
+    "torch==2.6.0", "transformers==4.51.1", "peft==0.15.2", "accelerate>=1.4,<2",
+    "sentencepiece>=0.2", "numpy>=1.24,<2",
+]
+test = ["pytest>=8"]
+
+[tool.setuptools]
+packages = ["ragcritic"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
